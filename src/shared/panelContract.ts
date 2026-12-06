@@ -442,7 +442,9 @@ export type SharedPanelMessage =
     /** Look everything up again, the Google accounts and the tools' versions too */
     | { command: 'refreshProjectInfo' }
     /** A link of the Project tab was clicked. The host follows only a link of the slice it last sent */
-    | { command: 'followInfoLink'; link: InfoLink };
+    | { command: 'followInfoLink'; link: InfoLink }
+    /** Run `xf cost` or `xf impact` for this Project in the terminal (or guide installation when xf is absent) */
+    | { command: 'runXfCheck'; check: 'cost' | 'impact' };
 
 /** Messages only a Dataform Project's panel sends. Each is named as Dataform's */
 export type DataformPanelMessage =

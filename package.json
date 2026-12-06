@@ -294,6 +294,16 @@
                 "title": "Column Impact of Branch Changes"
             },
             {
+                "command": "vscode-dataform-tools.xfCost",
+                "category": "Dataform/dbt",
+                "title": "Check branch cost (xf)"
+            },
+            {
+                "command": "vscode-dataform-tools.xfImpact",
+                "category": "Dataform/dbt",
+                "title": "Check branch impact (xf)"
+            },
+            {
                 "command": "vscode-dataform-tools.traceColumnLineageGuessed",
                 "category": "Dataform",
                 "title": "Trace Column Lineage Under Cursor (Guessed From Dependency Graph)"
@@ -865,6 +875,13 @@
                     "default": null,
                     "markdownDescription": "**Override path to gcloud executable**\n\n⚠️ **Only use this if the extension cannot find gcloud automatically**\n\nThe extension automatically searches:\n- System PATH\n- Common tool managers (mise, asdf, etc.)\n- Standard gcloud installation locations\n\nUse this setting for:\n- **Specific versions** for testing: `/path/to/gcloud-v530.0.0`\n- **Company-approved versions**: `/opt/company-tools/gcloud`\n- **Non-standard locations**: Custom installation paths\n\n**Example**: `/usr/local/bin/gcloud` or `${HOME}/google-cloud-sdk/bin/gcloud`",
                     "pattern": "^$|^.*gcloud(?:\\.cmd|\\.exe)?$"
+                },
+                "vscode-dataform-tools.xfExecutablePath": {
+                    "type": "string",
+                    "default": null,
+                    "scope": "resource",
+                    "markdownDescription": "**Override path to the `xf` executable**\n\nLeave empty to let the extension find `xf` automatically on `PATH` and in common install locations (Homebrew, `~/.local/bin`, `$GOBIN`, `~/go/bin`, WinGet, Scoop).\n\n**Example**: `/opt/homebrew/bin/xf` or `${HOME}/.local/bin/xf`",
+                    "pattern": "^$|^.*xf(?:\\.exe)?$"
                 },
                 "vscode-dataform-tools.compileAndDryRunBeforeFormatting": {
                     "type": "boolean",

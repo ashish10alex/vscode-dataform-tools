@@ -115,6 +115,7 @@ function standaloneBridge(): Bridge {
                         emit({ type: 'trace', state: null });
                         return;
                     case 'openTableFile': console.log('Would open the file of', message.table); return;
+                    case 'runXfImpact': console.log('Would run xf impact'); return;
                     case 'expand': void impactActive()?.expand(message.nodeId); return;
                     case 'expandLevel': void impactActive()?.expandLevel(message.direction); return;
                     case 'setUpstream': void impactActive()?.setUpstream(message.on); return;

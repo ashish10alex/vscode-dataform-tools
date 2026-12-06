@@ -41,6 +41,7 @@ export const NOTES: Record<string, string> = {
   "dataform.runTagsApi": "Runs every action with the tags you pick",
   "dataform.runChangedActions": "Runs only what you changed against the default branch",
   "dbt.runChangedActions": "Runs only what you changed against the default branch",
+  runXfCheck: "Checks your branch cost or column impact with xf",
   "dataform.runWithOptions": "Runs files and tags of your choice",
   "dataform.toggleDeferToProd": "Reads upstream tables you have not built in dev from prod",
   "dataform.updateCompilerOptions": "Compiles again with your overrides",

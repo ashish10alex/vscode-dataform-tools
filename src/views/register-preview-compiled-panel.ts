@@ -15,6 +15,7 @@ import { SliceSender } from '../panel/sliceSender';
 import { affectsCompile } from '../backend';
 import { DBT_COMPILE_FILES, listDbtTargets } from '../backend/dbt';
 import { ProjectInfoWatch } from '../project/projectInfo';
+import { runXfCheck } from '../xf';
 import { toDryRunResult } from '../bigquery/dryRunService';
 import { ActionId, actionsInFile, dryRunScripts, homeAction, slashPath, targetId } from '../shared/compiledGraph';
 import { definitionLine } from '../backend/dbt/locate';
@@ -1807,6 +1808,12 @@ export class CompiledQueryPanel {
               case 'followInfoLink':
                 await panel.info.follow(message.link);
                 return;
+              case 'runXfCheck': {
+                const check = message.check === 'impact' ? 'impact' : 'cost';
+                const project = panel.infoProject();
+                await runXfCheck(check, project ? { root: project.root, backend: project.backend } : undefined);
+                return;
+              }
               case 'dbt.setTarget':
               case 'dbt.compileWithHooks':
               case 'dbt.chooseExecutable':

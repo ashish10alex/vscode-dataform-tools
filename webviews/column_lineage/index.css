@@ -374,3 +374,10 @@ button:focus-visible { outline: 1px solid var(--ln-focus); outline-offset: 2px; 
 .ln-impact-more ul { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 4px; font-family: var(--ln-mono); font-size: 12px; }
 .ln-back { margin-bottom: 4px; justify-self: start; }
 .ln-rel-whole { color: var(--ln-fg); }
+.ln-xf-callout {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 9px 12px; border: 1px solid var(--ln-border); border-radius: 3px;
+  background: var(--ln-surface); font-size: 12px; color: var(--ln-dim); line-height: 1.5;
+}
+.ln-xf-callout .ln-button { flex: none; }
+.ln-inline-code { font-family: var(--ln-mono); color: var(--ln-fg); }

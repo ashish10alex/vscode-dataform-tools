@@ -48,9 +48,9 @@ A dash means not in a dbt project yet. Each name links to its description at [da
 | BigQuery function help | ✅ | ✅ | What a function takes, as you type its arguments: each one's type and allowed values, with a hover that has an example and the docs link |
 | [Column search](https://dataformtools.com/features#column_search) | ✅ | ✅ | Pick a column of a table by name, type or description |
 | [Defer to production](https://dataformtools.com/features#defer_to_prod) | ✅ | ✅ | Reads upstream tables that are not built in dev from production, like dbt's `--defer`. In a dbt project dbt does it, and `dbtProdTarget` names prod |
-| [Column lineage and impact](https://dataformtools.com/features#column_lineage) | ✅ | — | Columns dropped or retyped against prod, and who reads them downstream, from Dataplex |
+| [Column lineage and impact](https://dataformtools.com/features#column_lineage) | ✅ | — | Columns dropped or retyped against prod, and who reads them downstream, from Dataplex. For full branch impact (views, query history, dbt, CI), use `Check branch impact (xf)` |
 | [Dependency inspector](https://dataformtools.com/features#dependency_inspector) | ✅ | — | One filter across a model and its dependencies, then dry run or run each |
-| [Cost estimator](https://dataformtools.com/features#cost_estimator) | ✅ | — | What a tag will cost before you run it |
+| [Cost estimator](https://dataformtools.com/features#cost_estimator) | ✅ | — | What a tag will cost before you run it. For branch cost diffs and partition filter warnings (Dataform and dbt), use `Check branch cost (xf)` |
 | [BigQuery jobs of a run](https://dataformtools.com/features#workflow_invocations) | ✅ | ✅ | Each job of an API or CLI run, or of a `dbt build`, live: state, duration, bytes billed and cost. All the workspace's runs are in the Runs view at the bottom, beside the jobs of the one chosen |
 | Watch a workflow | ✅ | — | Paste the ID or console URL of a workflow you didn't start (a scheduled one, a colleague's) and see the cost of each of its jobs in the Runs view, costliest first, followed until it ends. It only reads: it never cancels anything |
 | [Formatting](https://dataformtools.com/features#formatting) | ✅ | — | Formats `.sqlx` files with [sqlfluff](https://github.com/sqlfluff/sqlfluff) |

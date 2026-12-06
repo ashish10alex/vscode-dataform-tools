@@ -248,9 +248,16 @@ function findExecutableInCommonLocations(executableName: string): string | null 
 }
 
 // Get common paths where executables might be installed
-function getCommonExecutablePaths(executableName: string): string[] {
-    const homeDir = process.env.HOME || process.env.USERPROFILE || '';
-    const extensions = getExecutableExtensions();
+export function getCommonExecutablePaths(
+    executableName: string,
+    options?: { env?: NodeJS.ProcessEnv; windows?: boolean; delimiter?: string },
+): string[] {
+    const env = options?.env ?? process.env;
+    const windows = options?.windows ?? isRunningOnWindows;
+    const delimiter = options?.delimiter ?? path.delimiter;
+    const pathLib = windows ? path.win32 : path.posix;
+    const homeDir = env.HOME || env.USERPROFILE || '';
+    const extensions = getExecutableExtensions(windows);
     const paths: string[] = [];
 
     // Common tool manager locations
@@ -281,11 +288,38 @@ function getCommonExecutablePaths(executableName: string): string[] {
             '/snap/bin'
         );
     }
+    if (executableName === 'xf') {
+        if (env.GOBIN) {
+            toolManagerDirs.push(env.GOBIN);
+        }
+        if (env.GOPATH) {
+            for (const entry of env.GOPATH.split(delimiter).filter(Boolean)) {
+                toolManagerDirs.push(pathLib.join(entry, 'bin'));
+            }
+        }
+        if (homeDir) {
+            toolManagerDirs.push(pathLib.join(homeDir, 'go', 'bin'));
+        }
+        if (windows) {
+            if (env.LOCALAPPDATA) {
+                toolManagerDirs.push(
+                    pathLib.join(env.LOCALAPPDATA, 'Programs', 'xf'),
+                    pathLib.join(env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'),
+                );
+            }
+            if (env.ProgramFiles) {
+                toolManagerDirs.push(pathLib.join(env.ProgramFiles, 'WinGet', 'Links'));
+            }
+            if (homeDir) {
+                toolManagerDirs.push(pathLib.join(homeDir, 'scoop', 'shims'));
+            }
+        }
+    }
 
     // Generate full paths with extensions
     for (const dir of toolManagerDirs) {
         for (const ext of extensions) {
-            paths.push(path.join(dir, executableName + ext));
+            paths.push(pathLib.join(dir, executableName + ext));
         }
     }
 
@@ -293,8 +327,8 @@ function getCommonExecutablePaths(executableName: string): string[] {
 }
 
 // Cross-platform executable extensions
-function getExecutableExtensions(): string[] {
-    return isRunningOnWindows ? ['.exe', '.cmd', '.bat', ''] : [''];
+function getExecutableExtensions(windows: boolean = isRunningOnWindows): string[] {
+    return windows ? ['.exe', '.cmd', '.bat', ''] : [''];
 }
 
 // Cross-platform executable validation

@@ -3,7 +3,7 @@ import { panelProblem } from "../utils/panelProblem";
 import { PanelState } from '../types';
 import { vscode } from '../utils/vscode';
 import clsx from 'clsx';
-import { Loader2, AlertCircle, Calculator, ChevronDown, ChevronRight, Download } from 'lucide-react';
+import { Loader2, AlertCircle, Calculator, ChevronDown, ChevronRight, Download, Terminal } from 'lucide-react';
 import { ModifierSwitch } from './ModifierSwitch';
 import { ROW_BUTTON, ROW_LABEL, ROW_PRIMARY_BUTTON, RowChip, SummaryRow } from './SummaryRow';
 import { UNKNOWN_ACCURACY_TOOLTIP } from '../../utils/dryRunAccuracy';
@@ -423,6 +423,20 @@ export const CostEstimatorTab: React.FC<CostEstimatorTabProps> = ({ state }) => 
         {actions.length === 0 && !estimateError && !loading && (
             <p className="m-0 pt-3 text-xs text-[var(--vscode-descriptionForeground)]">Select one or more tags and click Estimate Cost to see results.</p>
         )}
+
+        <div className="mt-4 pt-3 border-t border-[var(--vscode-widget-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--vscode-descriptionForeground)]">
+            <span>
+                Estimating a branch instead of tags? <code className="font-mono text-[var(--vscode-foreground)]">xf cost</code> diffs scan cost against the default branch and flags missing partition filters.
+            </span>
+            <button
+                type="button"
+                onClick={() => vscode.postMessage({ command: 'runXfCheck', check: 'cost' })}
+                title="Run xf cost in the terminal (or install xf if not found)"
+                className={ROW_BUTTON}
+            >
+                <Terminal className="w-3 h-3" /> Run xf cost
+            </button>
+        </div>
     </div>
 );
 };

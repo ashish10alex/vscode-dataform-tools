@@ -267,6 +267,12 @@ export function ImpactSummary({ impact, bridge, now }: { impact: ImpactView; bri
             <Header impact={impact} bridge={bridge} now={now} toggleAll={toggleAll} />
             {ready && (
                 <div className="ln-list">
+                    <div className="ln-xf-callout" role="note">
+                        <span>
+                            Want view definitions, query history, <code className="ln-inline-code">SELECT *</code> hops, retype propagation and CI checks?
+                        </span>
+                        <button type="button" className="ln-button" onClick={() => bridge.post({ type: 'runXfImpact' })}>Run xf impact</button>
+                    </div>
                     {impact.unset && (
                         <div className="ln-banner" role="note">{unsetHint(impact).replace(/`/g, '')}</div>
                     )}

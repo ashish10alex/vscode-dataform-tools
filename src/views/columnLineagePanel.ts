@@ -15,6 +15,7 @@ import { changeSignature, computeColumnImpact } from '../columnLineage/changeImp
 import { ChangedActionsResult, computeChangedActions, noChangesMessage, prepareChangedActions } from '../changedActions';
 import { ImpactView, impactMarkdown } from '../shared/columnLineage/impactSummary';
 import { onDidCompile } from '../utils/dataformCompiler';
+import { runXfCheck } from '../xf';
 
 function getHtml(context: vscode.ExtensionContext, webview: vscode.Webview): string {
     const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'dist', 'column_lineage.js'));
@@ -391,6 +392,9 @@ export class ColumnLineagePanel {
                 break;
             case 'openTableFile':
                 await this.openPath(this.resolveFile(message.table));
+                break;
+            case 'runXfImpact':
+                await runXfCheck('impact', { root: this.impactWorkspace, backend: 'dataform' });
                 break;
         }
     }

@@ -182,4 +182,6 @@ export type ViewToHostMessage =
     | { type: 'refreshImpact' }
     | { type: 'cancelImpact' }
     | { type: 'copyImpactMarkdown' }
-    | { type: 'openTableFile'; table: string };
+    | { type: 'openTableFile'; table: string }
+    /** Run `xf impact` in the terminal for fuller branch impact analysis (or guide installation when xf is absent) */
+    | { type: 'runXfImpact' };

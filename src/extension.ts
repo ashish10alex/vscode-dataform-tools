@@ -37,6 +37,7 @@ import { initRunFeedback } from './runFeedback';
 import { initChangedActions } from './changedActions';
 import { rerunLastExecution } from './rerunLastExecution';
 import { CompiledQueryPanel, onDidPostPanelMessage, refreshCompiledQueryPanel, registerCompiledQueryPanel } from './views/register-preview-compiled-panel';
+import { initXf, runXfCheck } from './xf';
 import type { DbtPanelMessage } from './shared/panelContract';
 import type { DbtRunMessage } from './views/register-preview-compiled-panel';
 import { initDeferToProd } from './defer/deferStatusBar';
@@ -118,6 +119,7 @@ export async function activate(context: vscode.ExtensionContext) {
     initDbtRuns(context);
     initDbtChanges(context);
     initDbtDiagnostics(context);
+    initXf(context);
     initDbtSchemas(context);
     initDbtEditor(context);
     initScratchQueries(context);
@@ -227,6 +229,16 @@ export async function activate(context: vscode.ExtensionContext) {
     }));
 
     context.subscriptions.push(vscode.commands.registerCommand('vscode-dataform-tools.columnImpactOfChanges', () => ColumnLineagePanel.showImpact(context)));
+    context.subscriptions.push(
+        vscode.commands.registerCommand('vscode-dataform-tools.xfCost', () => {
+            const dbt = CompiledQueryPanel.activeDbtFile();
+            return runXfCheck('cost', dbt ? { root: dbt.project.root, backend: 'dbt' } : undefined);
+        }),
+        vscode.commands.registerCommand('vscode-dataform-tools.xfImpact', () => {
+            const dbt = CompiledQueryPanel.activeDbtFile();
+            return runXfCheck('impact', dbt ? { root: dbt.project.root, backend: 'dbt' } : undefined);
+        }),
+    );
 
     // For trying the panel where Dataplex has no lineage; in the palette only when developing the extension
     void vscode.commands.executeCommand('setContext', 'vscode-dataform-tools.devMode', context.extensionMode === vscode.ExtensionMode.Development);

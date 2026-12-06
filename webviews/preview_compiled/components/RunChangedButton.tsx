@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { AlertCircle, ChevronDown, ChevronRight, GitCompare, Loader2, Play, RefreshCw } from "lucide-react";
+import { AlertCircle, ChevronDown, ChevronRight, GitCompare, Loader2, Play, RefreshCw, Terminal } from "lucide-react";
 import { ChangedActionsView } from "../types";
 import { vscode } from "../utils/vscode";
 import { changedFileKey, describeComparison, displayReasons, renamedFromLabels } from "../../../src/shared/changeComparison";
@@ -500,6 +500,34 @@ export const RunChangedButton: React.FC<RunChangedButtonProps> = ({
               </div>
             )}
           </div>
+
+          {status === "ready" && (changed.length > 0 || removed.length > 0) && (
+            <div className="mt-2.5 pt-2 border-t border-[var(--vscode-widget-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-[var(--vscode-descriptionForeground)]">
+                Before merging, check with <span className="font-mono text-[var(--vscode-foreground)]">xf</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => { vscode.postMessage({ command: "runXfCheck", check: "cost" }); setOpen(false); }}
+                  aria-label="Run xf cost"
+                  title="Run xf cost in the terminal: branch scan cost diff vs default branch and partition filter warnings"
+                  className="px-2 py-1 rounded text-xs bg-[var(--vscode-button-secondaryBackground)] hover:bg-[var(--vscode-button-secondaryHoverBackground)] text-[var(--vscode-button-secondaryForeground)] flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-[var(--vscode-focusBorder)]"
+                >
+                  <Terminal className="w-3 h-3" /> Cost
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { vscode.postMessage({ command: "runXfCheck", check: "impact" }); setOpen(false); }}
+                  aria-label="Run xf impact"
+                  title="Run xf impact in the terminal: downstream column impact across lineage, views and query history"
+                  className="px-2 py-1 rounded text-xs bg-[var(--vscode-button-secondaryBackground)] hover:bg-[var(--vscode-button-secondaryHoverBackground)] text-[var(--vscode-button-secondaryForeground)] flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-[var(--vscode-focusBorder)]"
+                >
+                  <Terminal className="w-3 h-3" /> Impact
+                </button>
+              </span>
+            </div>
+          )}
 
         </div>
       )}
