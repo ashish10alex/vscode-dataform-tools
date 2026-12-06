@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.0.20](https://github.com/ashish10alex/vscode-dataform-tools/compare/v2.0.19...v2.0.20) (2026-12-06)
+
+
+### Features
+
+* run xf for branch cost and impact checks ([d01f916](https://github.com/ashish10alex/vscode-dataform-tools/commit/d01f91615719fb4c46642474b71f804dee9d55a8))
+
 ### [2.0.19](https://github.com/ashish10alex/vscode-dataform-tools/compare/v2.0.18...v2.0.19) (2026-11-24)
 
 
